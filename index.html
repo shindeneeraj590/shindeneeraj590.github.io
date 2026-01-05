@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shinde Neeraj | Analytics Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Analytics portfolio of Shinde Neeraj, MBAN student at UBC Sauder focusing on business and people analytics." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #020617;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #22c55e 55%, #16a34a 100%);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.9);
+    }
+
+    .nav-name {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 40px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 38px);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .hero-title-line {
+      font-size: 14px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 16px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.4), rgba(15, 23, 42, 0.95));
+      color: #e5e7eb;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary, .btn-ghost {
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #0ea5e9, #22c55e);
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 40px rgba(8, 47, 73, 0.9);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-right {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.98));
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .metric-card {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+    }
+
+    /* Layout grids */
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 12px 13px 11px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.8);
+      font-size: 13px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill-small {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    ul {
+      margin-top: 4px;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 2px;
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .skill-chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    /* Contact */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #64748b;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        padding: 24px 16px 40px;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <div class="nav-dot"></div>
+      <span class="nav-name">Shinde Neeraj</span>
+      <span>· Analytics Portfolio</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div>
+      <div class="hero-title-line">Business & Data Analytics</div>
+      <h1>Shinde Neeraj</h1>
+      <p class="hero-subtitle">
+        MBAN student at UBC Sauder with 8+ years in sales and operations, using data to improve decisions across retail, customer experience, and people analytics.
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag">MBAN · UBC Sauder</span>
+        <span class="tag">Business & People Analytics</span>
+        <span class="tag">Tableau · R · Python · SQL</span>
+      </div>
+
+      <div class="hero-links">
+        <a class="btn-primary" href="#contact" target="_blank" rel="noopener">
+          View resume →
+        </a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/shindeneeraj/" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+        <a class="btn-ghost" href="https://github.com/shindeneeraj590" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <a class="btn-ghost" href="#projects" target="_blank" rel="noopener">
+          Tableau Public
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-right" aria-label="Portfolio snapshot">
+      <div class="hero-card-title">Snapshot</div>
+      <div class="hero-card-sub">
+        Projects focused on turning messy data into clear, recruiter-friendly stories.
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-label">Analytics projects</div>
+          <div class="metric-value">4+ end-to-end</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Industry experience</div>
+          <div class="metric-value">8+ years</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Domains</div>
+          <div class="metric-value">Retail · CX · HR</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Location</div>
+          <div class="metric-value">Vancouver, BC</div>
+        </div>
+      </div>
+
+      <div class="hero-card-sub">
+        Recent tools
+      </div>
+      <div class="hero-tools">
+        <span class="pill">R</span>
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Tableau</span>
+        <span class="pill">Excel</span>
+        <span class="pill">GitHub</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- About + Skills -->
+  <section id="about">
+    <div class="two-column">
+      <div>
+        <div class="section-label">About</div>
+        <h2>Who I am</h2>
+        <p>
+          Shinde Neeraj is a Master of Business Analytics candidate at UBC Sauder with a background leading sales and operations teams across retail and digital businesses.
+          Recent work focuses on turning data into clear, actionable insights for stakeholders who are not analysts.
+        </p>
+        <p style="margin-top:6px;">
+          Core interests include people analytics, customer behavior, and store performance, with a focus on questions like "Where are we losing value?" and
+          "Which actions actually move the needle?".
+        </p>
+      </div>
+
+      <aside>
+        <div class="section-label">Skills</div>
+        <h2>Tools & strengths</h2>
+        <div class="skills-wrap">
+          <span class="skill-chip">SQL (queries, joins, aggregates)</span>
+          <span class="skill-chip">R (dplyr, ggplot2)</span>
+          <span class="skill-chip">Python (pandas, matplotlib)</span>
+          <span class="skill-chip">Tableau dashboards</span>
+          <span class="skill-chip">Excel / Google Sheets</span>
+          <span class="skill-chip">A/B testing basics</span>
+          <span class="skill-chip">Descriptive & diagnostic analytics</span>
+          <span class="skill-chip">Storytelling with data</span>
+          <span class="skill-chip">Stakeholder communication</span>
+          <span class="skill-chip">Retail & operations</span>
+          <span class="skill-chip">People analytics & HR metrics</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <h2>Selected analytics work</h2>
+    <p class="muted">
+      Each project is framed around a business question, approach, and outcome. Links will be added as projects are completed.
+    </p>
+
+    <div class="cards-grid" style="margin-top:10px;">
+      <!-- Project 1 -->
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Loan Analysis – Who Borrows and Why?</h3>
+            <div class="card-meta">Tableau · R · Excel</div>
+          </div>
+          <span class="pill-small">Risk & product strategy</span>
+        </div>
+        <p>
+          Explored Canadian loan data to understand which customer segments borrow, for what purposes, and which factors correlate with higher default risk.
+        </p>
+        <ul>
+          <li>Cleaned and transformed raw loan data, handling missing values and inconsistent categories.</li>
+          <li>Built Tableau dashboards to compare borrower profiles by age, income, region, and loan type.</li>
+          <li>Highlighted segments with higher delinquency risk to inform targeting and policy decisions.</li>
+        </ul>
+        <p style="margin-top:6px;">
+          <a href="#projects" rel="noopener">View project →</a>
+        </p>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Employee Turnover & Retention Insights</h3>
+            <div class="card-meta">Python · SQL · Tableau</div>
+          </div>
+          <span class="pill-small">People analytics</span>
+        </div>
+        <p>
+          Analyzed HR dataset to identify drivers of voluntary attrition and practical retention opportunities for managers.
+        </p>
+        <ul>
+          <li>Segmented employees by tenure, role, performance, and compensation to profile high-risk groups.</li>
+          <li>Visualized turnover patterns by department and manager to surface "hot spots".</li>
+          <li>Proposed specific retention actions (e.g., targeted pay adjustments, career conversations) and estimated impact.</li>
+        </ul>
+        <p style="margin-top:6px;">
+          <a href="#projects" rel="noopener">View project →</a>
+        </p>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Retail Store Performance Deep Dive</h3>
+            <div class="card-meta">Excel · Tableau · Python</div>
+          </div>
+          <span class="pill-small">Retail operations</span>
+        </div>
+        <p>
+          Combined sales and operations metrics across multiple stores to understand where margins were leaking and why.
+        </p>
+        <ul>
+          <li>Built store-level scorecards covering sales, traffic, conversion, and NPS-style feedback.</li>
+          <li>Identified underperforming stores and linked gaps to staffing, assortment, and local factors.</li>
+          <li>Created a simple "playbook" for store managers to prioritize actions each week.</li>
+        </ul>
+        <p style="margin-top:6px;">
+          <a href="#projects" rel="noopener">View project →</a>
+        </p>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Customer Experience & NPS Improvement</h3>
+            <div class="card-meta">R · Excel</div>
+          </div>
+          <span class="pill-small">Customer analytics</span>
+        </div>
+        <p>
+          Used NPS-style survey data and feedback to understand what drives promoters vs. detractors and where to focus improvements.
+        </p>
+        <ul>
+          <li>Segmented customers by channel and touchpoint to see where satisfaction was weakest.</li>
+          <li>Mapped qualitative comments to themes (wait times, communication, pricing, product fit).</li>
+          <li>Recommended 2–3 low-cost interventions tied to expected lift in satisfaction and retention.</li>
+        </ul>
+        <p style="margin-top:6px;">
+          <a href="#projects" rel="noopener">View project →</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <h2>Professional background</h2>
+    <p class="muted">
+      8+ years leading sales, business development, and store operations, now combining that experience with analytics training.
+    </p>
+
+    <div class="cards-grid" style="margin-top:10px;">
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Master of Business Analytics – Applied Projects</h3>
+            <div class="card-meta">UBC Sauder School of Business · Vancouver, BC</div>
+          </div>
+          <span class="pill-small">2025 – Present</span>
+        </div>
+        <ul>
+          <li>Completed coursework in statistics, programming, data management, and predictive analytics.</li>
+          <li>Worked on team projects focused on real business problems using R, Python, SQL, and Tableau.</li>
+          <li>Collaborated with classmates from diverse industries, mirroring cross-functional analytics work.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Sales & Business Development Roles</h3>
+            <div class="card-meta">MakeMyTrip · Dineout · Other retail experience</div>
+          </div>
+          <span class="pill-small">8+ years</span>
+        </div>
+        <ul>
+          <li>Managed regional portfolios and stores, leading teams of 25+ staff across 12 locations.</li>
+          <li>Optimized digital product adoption and improved customer satisfaction metrics.</li>
+          <li>Used data from CRM, footfall, and feedback tools to prioritize actions and coach teams.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2>Degrees & relevant learning</h2>
+    <div class="cards-grid" style="margin-top:10px;">
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Master of Business Analytics (MBAN)</h3>
+            <div class="card-meta">UBC Sauder School of Business · Vancouver, BC</div>
+          </div>
+          <span class="pill-small">2025 - 2026</span>
+        </div>
+        <ul>
+          <li>Focus: business analytics, data science foundations, and decision-making.</li>
+          <li>Key coursework: statistics, programming, data visualization, predictive modeling.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Bachelor's Degree</h3>
+            <div class="card-meta">Previous Institution</div>
+          </div>
+          <span class="pill-small">Completed</span>
+        </div>
+        <ul>
+          <li>Background in business and operations with strong quantitative foundation.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2>Let's connect</h2>
+    <p>
+      Open to internships and new graduate opportunities in business analytics, people analytics, and operations-focused data roles in Vancouver and beyond.
+    </p>
+
+    <div class="contact-row">
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-item">
+          <a href="mailto:neeraj.shinde@sauder.ubc.ca">neeraj.shinde@sauder.ubc.ca</a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-item">
+          <a href="https://www.linkedin.com/in/shindeneeraj/" target="_blank" rel="noopener">linkedin.com/in/shindeneeraj</a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-item">
+          Vancouver, British Columbia
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Shinde Neeraj</span>
+    <span>Built with HTML & CSS · Hosted on GitHub Pages</span>
+  </footer>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
